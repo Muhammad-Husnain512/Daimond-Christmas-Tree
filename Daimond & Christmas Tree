@@ -1,0 +1,78 @@
+#include <iostream>
+
+using namespace std;
+
+
+void pyramid_up(int n)
+{
+    for(int i=1;i<=n;i++)
+        {
+            for(int j=i;j<=n-1;j++)
+            cout <<" ";
+            for(int j=1;j<=i;j++)
+            cout <<"*";
+            for(int j=1;j<=i-1;j++)
+            cout <<"*";
+            cout<<endl;
+        }
+}
+
+
+void pyramid_down(int n)
+{
+    for(int i=1;i<=n-1;i++)
+        {
+            for(int j=1;j<=i;j++)
+            cout <<" ";
+            for(int j=i;j<=n-1;j++)
+            cout <<"*";
+            for(int j=i;j<=n-2;j++)
+            cout <<"*";
+            cout<<endl;
+        }     
+}
+
+
+void trunk(int n)
+{
+    for(int i=1;i<=2;i++)
+        {
+            for(int j=1;j<=n-1;j++)
+            cout <<" ";
+            cout <<"*\n";
+        }
+}
+void diamond(int n)
+{
+    pyramid_up(n);
+    pyramid_down(n);
+}
+void christmas_tree(int n)
+{
+    pyramid_up(n);
+    pyramid_up(n);
+    trunk(n);
+}
+
+int main()
+{
+    int n;
+    char ch;
+    cout<<"Enter any number for stars you want in the desired shape : ";
+    cin>>n;
+    cout<<"What shape you want: \n 1 for (Diamond)\n 2 for (Christmas Tree)\n\n ";
+    cin>>ch;
+    switch(ch)
+    {
+        case '1':
+        diamond(n);
+        break;
+        case '2':
+        christmas_tree(n);
+        break;
+        default:
+        cout<<"Invalid input";
+    }
+    
+    return 0;
+}
